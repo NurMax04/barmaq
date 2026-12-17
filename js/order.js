@@ -19,13 +19,23 @@ $('#sides').innerHTML = SIDES.map(s => `<div class="side"><img src="img/${s.img}
 const kg = g => g >= 1000 ? `${(g / 1000).toLocaleString('ru-RU', { maximumFractionDigits: 1 })} кг` : `${g} г`;
 const total = () => n * PER + SIDES.reduce((a, s) => a + q[s.id] * s.price, 0);
 const size = () => n <= 4 ? 'Шағын табақ. Бір үйдің адамдарына жетеді.' : n <= 8 ? 'Орта табақ. Бәрі бір табақтан жейді.' : n <= 14 ? 'Бас табақ. Екі адам көтереді.' : 'Екі бас табақ. Есікті кеңірек ашып қойыңыз.';
-let shown = '';
+let shown = '', wasN = n, wasSum = 0, raf = 0;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// сан өзгерген жағына қарай домалайды, сома санап шығады
+const roll = (el, d) => calm || el.animate([{ transform: `translateY(${d * 45}%) scale(.8,1.15)`, opacity: 0 }, { transform: `translateY(${d * -7}%) scale(1.08,.94)`, opacity: 1, offset: .6 }, { transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.2,.8,.3,1)' });
+function sum(to) {
+  const from = wasSum, t0 = performance.now(); wasSum = to; cancelAnimationFrame(raf);
+  if (calm || !from) return void ($('#sum').textContent = fmt(to) + ' ₸');
+  const f = t => { const k = Math.min(1, (t - t0) / 380), e = 1 - (1 - k) ** 3; $('#sum').textContent = fmt(k < 1 ? Math.round((from + (to - from) * e) / 100) * 100 : to) + ' ₸'; if (k < 1) raf = requestAnimationFrame(f); };
+  raf = requestAnimationFrame(f);
+}
 function draw() {
+  if (n !== wasN) { roll($('#adam'), Math.sign(n - wasN)); wasN = n; }
   $('#adam').textContent = n; $('#size').textContent = size();
   $('.dish').style.setProperty('--k', (n - MIN) / (MAX - MIN));
   $('#need').innerHTML = NEED.map(([a, b, u]) => `<div><dt>${a}</dt><dd>${u === 'г' ? kg(b * n) : b * n + ' ' + u}</dd></div>`).join('');
-  $('#sum').textContent = fmt(total()) + ' ₸';
-  document.querySelectorAll('[data-o]').forEach(o => o.textContent = q[o.dataset.o]);
+  sum(total());
+  document.querySelectorAll('[data-o]').forEach(o => { const v = q[o.dataset.o], w = +o.textContent; if (v !== w) { roll(o, Math.sign(v - w)); o.textContent = v; } });
   document.querySelectorAll('.count button').forEach(b => b.disabled = b.dataset.d < 0 ? n <= MIN : n >= MAX);
   const on = SIDES.filter(s => q[s.id]), key = on.map(s => s.id).join();
   if (key !== shown) { shown = key; const box = $('.adds'); [...box.children].forEach(i => on.some(s => s.id === i.dataset.i) || i.remove()); on.forEach(s => { if (!box.querySelector(`[data-i=${s.id}]`)) { const i = new Image(); i.src = `img/${s.img}.webp`; i.alt = ''; i.dataset.i = s.id; box.append(i); } }); }

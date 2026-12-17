@@ -15,7 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@1,900&family=Golos+Text:wght@400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="js/main.js?v=2"><link rel="modulepreload" href="js/story.js?v=2"><link rel="modulepreload" href="js/gl.js?v=2"><link rel="modulepreload" href="js/parts.js?v=2"><link rel="modulepreload" href="js/order.js?v=2">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body data-theme="kok">
 <a class="skip" href="#tabaq">Бірден тапсырысқа өту</a>
@@ -39,15 +40,15 @@
       <h1><span class="l1">Бармақтай аспаздар.</span> <em class="l2">Таудай бесбармақ.</em></h1>
       <a class="btn" href="#tabaq">Табақ таңдау</a>
     </div>
-    <div class="cap" data-from="9.6" data-to="17.5"><h2><em class="l2 big">Ойбай!</em></h2></div>
-    <div class="cap" data-from="21.6" data-to="33" data-l2="24"><h2><span class="l1">Қамырды кім иледі?</span> <em class="l2">Бәрі.</em></h2><p>Бибі апа отырып, Ерке секіріп, Сапар ата басымен.</p></div>
-    <div class="cap" data-from="35" data-to="49" data-l2="42"><h2><span class="l1">Жұқа ма?</span> <em class="l2">Жұп-жұқа.</em></h2><p>Астына газет қойсаңыз, оқи аласыз.</p></div>
-    <div class="cap" data-from="58.6" data-to="71.6" data-l2="63"><h2><span class="l1">Қайнады ма?</span> <em class="l2">Бұрқ-сарқ.</em></h2><p>Сүйек сорпа баяу отта үш сағат тұрады. Ата көзін алмайды.</p></div>
-    <div class="cap" data-from="77.6" data-to="87.4" data-l2="80.5"><h2><span class="l1">Қазы аз ба?</span> <em class="l2">Қосамыз.</em></h2>
+    <div class="cap" data-from="9.6" data-to="17.5"><h2><em class="l2 big" data-fx="oibai">Ойбай!</em></h2></div>
+    <div class="cap" data-from="21.6" data-to="33" data-l2="24"><h2><span class="l1">Қамырды кім иледі?</span> <em class="l2" data-fx="bari">Бәрі.</em></h2><p>Бибі апа отырып, Ерке секіріп, Сапар ата басымен.</p></div>
+    <div class="cap" data-from="35" data-to="49" data-l2="42"><h2><span class="l1">Жұқа ма?</span> <em class="l2" data-fx="juqa">Жұп-жұқа.</em></h2><p>Астына газет қойсаңыз, оқи аласыз.</p></div>
+    <div class="cap" data-from="58.6" data-to="71.6" data-l2="63"><h2><span class="l1">Қайнады ма?</span> <em class="l2" data-fx="burq">Бұрқ-сарқ.</em></h2><p>Сүйек сорпа баяу отта үш сағат тұрады. Ата көзін алмайды.</p></div>
+    <div class="cap" data-from="77.6" data-to="87.4" data-l2="80.5"><h2><span class="l1">Қазы аз ба?</span> <em class="l2" data-fx="qosamyz">Қосамыз.</em></h2>
       <p>Бассаңыз, тағы бір тілім түседі.</p>
       <button class="btn plus" id="kazy" type="button"><b aria-hidden="true"></b><span>Қазы қосу</span><output id="kazyN" aria-live="polite"></output></button></div>
-    <div class="cap" data-from="88" data-to="94" data-l2="90"><h2><span class="l1">Пияз сала ма?</span> <em class="l2">Салғанда қандай!</em></h2><p>Сорпаның майы мен пияз. Тұздық деген осы.</p></div>
-    <div class="cap fin" data-from="95.4" data-to="101"><h2><span class="l1">Қол жуыңыздар.</span> <em class="l2">Ет дайын.</em></h2><a class="btn" href="#tabaq">Табақ таңдау</a></div>
+    <div class="cap" data-from="88" data-to="94" data-l2="90"><h2><span class="l1">Пияз сала ма?</span> <em class="l2" data-fx="piyaz">Салғанда қандай!</em></h2><p>Сорпаның майы мен пияз. Тұздық деген осы.</p></div>
+    <div class="cap fin" data-from="95.4" data-to="101"><h2><span class="l1">Қол жуыңыздар.</span> <em class="l2" data-fx="dayin">Ет дайын.</em></h2><a class="btn" href="#tabaq">Табақ таңдау</a></div>
 
     <div class="bar">
       <span class="hint"><i aria-hidden="true"></i>Скроллдаңыз</span>
@@ -72,7 +73,7 @@
 </section>
 
 <section class="sybaga" id="sybaga">
-  <div class="who"><img src="img/apa-kese.webp" width="523" height="717" alt="Бибі апа кесе ұстап отыр" loading="lazy"></div>
+  <div class="who"><img class="apa" src="img/apa-kese.webp" width="523" height="717" alt="Бибі апа кесе ұстап отыр" loading="lazy"></div>
   <div class="txt">
     <h2>Кімге не тиерін апа біледі</h2>
     <p class="lead">Табақта әр мүшенің иесі бар. Бибі апа шатаспайды, бірақ сіз де біліп отырыңыз.</p>
@@ -91,6 +92,6 @@
   <div class="oiu" aria-hidden="true"></div>
   <div class="in"><p class="bye">Ас болсын!</p><a href="#basy">Қайта пісіру</a></div>
 </footer>
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js?v=2"></script>
 </body>
 </html>
