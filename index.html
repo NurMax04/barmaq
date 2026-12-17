@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Бармақ. Таудай бесбармақ</title>
+<meta name="description" content="Бармақтай үш аспаз көз алдыңызда бесбармақ пісіреді: қамыр, жайма, сорпа, ет, тұздық. Скроллдап пісіріп, табаққа тапсырыс беріңіз.">
+<meta name="theme-color" content="#14A3B8">
+<meta property="og:title" content="Бармақтай аспаздар. Таудай бесбармақ.">
+<meta property="og:description" content="Скроллдаңыз, үш аспаз бесбармақ пісіреді.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nurmax04.github.io/barmaq/">
+<meta property="og:image" content="https://nurmax04.github.io/barmaq/img/og.jpg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@1,900&family=Golos+Text:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="kok">
+<a class="skip" href="#tabaq">Бірден тапсырысқа өту</a>
+
+<header class="top">
+  <a class="logo" href="#basy" aria-label="Бармақ, басына қайту"><i class="muiiz" aria-hidden="true"></i><span>Бармақ</span></a>
+  <nav aria-label="Негізгі мәзір">
+    <a href="#pisiru">Қалай піседі</a>
+    <a href="#sybaga">Сыбаға</a>
+  </nav>
+  <a class="order-link" href="#tabaq">Тапсырыс беру</a>
+</header>
+
+<main>
+<section class="track" id="basy" aria-label="Бесбармақ қалай піседі">
+  <div class="stage">
+    <canvas id="sahna" aria-hidden="true"></canvas>
+    <img class="nogl" src="img/og.jpg" alt="Үш аспаз бесбармақ табағының қасында" hidden>
+
+    <div class="cap hero" data-from="-1" data-to="4.6">
+      <h1><span class="l1">Бармақтай аспаздар.</span> <em class="l2">Таудай бесбармақ.</em></h1>
+      <a class="btn" href="#tabaq">Табақ таңдау</a>
+    </div>
+    <div class="cap" data-from="9.6" data-to="17.5"><h2><em class="l2 big">Ойбай!</em></h2></div>
+    <div class="cap" data-from="21.6" data-to="33" data-l2="24"><h2><span class="l1">Қамырды кім иледі?</span> <em class="l2">Бәрі.</em></h2><p>Бибі апа отырып, Ерке секіріп, Сапар ата басымен.</p></div>
+    <div class="cap" data-from="35" data-to="49" data-l2="42"><h2><span class="l1">Жұқа ма?</span> <em class="l2">Жұп-жұқа.</em></h2><p>Астына газет қойсаңыз, оқи аласыз.</p></div>
+    <div class="cap" data-from="58.6" data-to="71.6" data-l2="63"><h2><span class="l1">Қайнады ма?</span> <em class="l2">Бұрқ-сарқ.</em></h2><p>Сүйек сорпа баяу отта үш сағат тұрады. Ата көзін алмайды.</p></div>
+    <div class="cap" data-from="77.6" data-to="87.4" data-l2="80.5"><h2><span class="l1">Қазы аз ба?</span> <em class="l2">Қосамыз.</em></h2>
+      <p>Бассаңыз, тағы бір тілім түседі.</p>
+      <button class="btn plus" id="kazy" type="button"><b aria-hidden="true"></b><span>Қазы қосу</span><output id="kazyN" aria-live="polite"></output></button></div>
+    <div class="cap" data-from="88" data-to="94" data-l2="90"><h2><span class="l1">Пияз сала ма?</span> <em class="l2">Салғанда қандай!</em></h2><p>Сорпаның майы мен пияз. Тұздық деген осы.</p></div>
+    <div class="cap fin" data-from="95.4" data-to="101"><h2><span class="l1">Қол жуыңыздар.</span> <em class="l2">Ет дайын.</em></h2><a class="btn" href="#tabaq">Табақ таңдау</a></div>
+
+    <div class="bar">
+      <span class="hint"><i aria-hidden="true"></i>Скроллдаңыз</span>
+      <ol class="steps" aria-label="Қадамдар"></ol>
+      <span class="now"><span id="qadam">Қамыр</span><svg id="alaqan" viewBox="0 0 60 64" aria-hidden="true">
+        <g class="f"><rect x="13" y="28" width="10" height="28" rx="5" transform="rotate(-50 18 52)"/><rect x="14" y="10" width="9.4" height="30" rx="4.7"/><rect x="25" y="4" width="9.4" height="36" rx="4.7"/><rect x="36" y="9" width="9.4" height="31" rx="4.7"/><rect x="47" y="19" width="8.4" height="23" rx="4.2"/></g>
+        <path class="palm" d="M14 35h41.4v10c0 10-7 17-17.4 17h-6C21 62 14 55 14 46z"/></svg></span>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="tabaq">
+  <div class="dish"><img src="img/tabaq3.webp" width="1478" height="709" alt="Ағаш табақтағы бесбармақ: жайма, қазы, ет, пияз" loading="lazy"><div class="adds" aria-hidden="true"></div></div>
+  <form class="form" id="form">
+    <h2>Неше адам отырасыздар?</h2>
+    <div class="count"><button type="button" data-d="-1" aria-label="Бір адамға азайту">−</button><output id="adam">6</output><button type="button" data-d="1" aria-label="Бір адамға көбейту">+</button></div>
+    <p class="size" id="size"></p>
+    <dl class="need" id="need"></dl>
+    <fieldset><legend>Қасына</legend><div class="sides" id="sides"></div></fieldset>
+    <div class="pay"><p><span>Барлығы</span><strong id="sum"></strong></p><button class="btn" type="submit">WhatsApp-қа жіберу</button></div>
+  </form>
+</section>
+
+<section class="sybaga" id="sybaga">
+  <div class="who"><img src="img/apa-kese.webp" width="523" height="717" alt="Бибі апа кесе ұстап отыр" loading="lazy"></div>
+  <div class="txt">
+    <h2>Кімге не тиерін апа біледі</h2>
+    <p class="lead">Табақта әр мүшенің иесі бар. Бибі апа шатаспайды, бірақ сіз де біліп отырыңыз.</p>
+    <dl>
+      <div><dt>Бас</dt><dd>Дастарқандағы ең үлкен қонаққа. Ол кесіп, қалғандарға таратады.</dd></div>
+      <div><dt>Жамбас</dt><dd>Құрметті қонақ пен ақсақалға. Сапар ата соны күтіп отыр.</dd></div>
+      <div><dt>Төс</dt><dd>Күйеу балаға.</dd></div>
+      <div><dt>Таңдай</dt><dd>Қызға. Шебер болсын дейді.</dd></div>
+      <div><dt>Құлақ</dt><dd>Балаға. Тілалғыш болсын дейді. Еркеге үш рет берілді, әзірге нәтиже жоқ.</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="oiu" aria-hidden="true"></div>
+  <div class="in"><p class="bye">Ас болсын!</p><a href="#basy">Қайта пісіру</a></div>
+</footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
